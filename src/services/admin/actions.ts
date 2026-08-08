@@ -50,6 +50,35 @@ export async function cambiarEstadoPedido(
     await enviarNotificacionEstadoPedido(pedidoId, estado);
 
   revalidatePath("/admin/pedidos");
+  revalidatePath(`/admin/pedidos/${pedidoId}`);
+  return { ok: true };
+}
+
+/**
+ * Asigna courier y número de seguimiento a un pedido. Se anota a mano --
+ * Paket (y las alternativas evaluadas) no tienen API self-service, así que
+ * hasta que se contrate una integración real esto es lo que puede hacer el
+ * staff para dejar registro de cómo se despachó cada pedido.
+ */
+export async function actualizarDespachoPedido(
+  pedidoId: string,
+  datos: { courier: string | null; numeroSeguimiento: string | null },
+): Promise<{ ok: boolean; error?: string }> {
+  const staff = await obtenerStaffActual();
+  if (!staff) return { ok: false, error: "No autorizado." };
+
+  const supabase = createAdminClient();
+  const { error } = await supabase
+    .from("pedidos")
+    .update({
+      courier: datos.courier?.trim() || null,
+      numero_seguimiento: datos.numeroSeguimiento?.trim() || null,
+    })
+    .eq("id", pedidoId);
+  if (error) return { ok: false, error: error.message };
+
+  revalidatePath("/admin/pedidos");
+  revalidatePath(`/admin/pedidos/${pedidoId}`);
   return { ok: true };
 }
 

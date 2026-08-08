@@ -70,6 +70,8 @@ export interface Pedido {
   total: number;
   metodo_pago: string | null;
   referencia_pago_externo: string | null;
+  courier: string | null;
+  numero_seguimiento: string | null;
   created_at: string;
   updated_at: string;
 }

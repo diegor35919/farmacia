@@ -9,6 +9,7 @@ import {
   subirReceta,
 } from "@/services/pedidos/actions";
 import { formatearPrecio } from "@/lib/formato";
+import { COMUNAS_RM, COSTO_DESPACHO_SANTIAGO } from "@/lib/despacho";
 import { guardarCookie, leerCookie } from "@/lib/cookies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -240,7 +241,24 @@ export default function CheckoutPage() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="comuna">Comuna *</Label>
-              <Input id="comuna" required {...campo("comuna")} />
+              <Select
+                value={datos.comuna}
+                onValueChange={(comuna) => setDatos((d) => ({ ...d, comuna }))}
+              >
+                <SelectTrigger id="comuna" className="w-full">
+                  <SelectValue placeholder="Selecciona tu comuna" />
+                </SelectTrigger>
+                <SelectContent>
+                  {COMUNAS_RM.map((comuna) => (
+                    <SelectItem key={comuna} value={comuna}>
+                      {comuna}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">
+                Por ahora despachamos solo dentro de la Región Metropolitana.
+              </p>
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="ciudad">Ciudad *</Label>
@@ -302,12 +320,13 @@ export default function CheckoutPage() {
               </li>
             ))}
           </ul>
+          <p className="flex justify-between text-sm">
+            <span>Despacho (Región Metropolitana)</span>
+            <span>{formatearPrecio(COSTO_DESPACHO_SANTIAGO)}</span>
+          </p>
           <p className="flex justify-between text-lg font-bold">
             <span>Total</span>
-            <span>{formatearPrecio(subtotal)}</span>
-          </p>
-          <p className="text-xs text-muted-foreground">
-            El costo de despacho se confirmará según tu comuna.
+            <span>{formatearPrecio(subtotal + COSTO_DESPACHO_SANTIAGO)}</span>
           </p>
         </section>
 
