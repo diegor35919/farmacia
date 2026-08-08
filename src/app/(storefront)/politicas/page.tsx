@@ -41,15 +41,16 @@ export default function PoliticasPage() {
 
       <h2>Medios de pago</h2>
       <p>
-        Aceptamos pagos con tarjetas de crédito y débito a través de Mercado
-        Pago. [PENDIENTE — confirmar la lista definitiva de medios de pago.]
+        Aceptamos tarjetas de crédito y débito a través de Mercado Pago (todos
+        los medios habilitados por esa pasarela).
       </p>
 
       <h2>Despacho</h2>
       <p>
-        [PENDIENTE — zonas de cobertura, plazos y tarifas de despacho. Los
-        productos que requieren cadena de frío se despachan con embalaje que
-        garantiza la temperatura, en ventanas horarias acotadas.]
+        Despachamos a toda la Región Metropolitana por un costo fijo de
+        $3.500, con entrega estimada de 24 a 48 horas hábiles. Los productos
+        que requieren cadena de frío se despachan con embalaje que garantiza
+        la temperatura, en ventanas horarias acotadas.
       </p>
     </article>
   );

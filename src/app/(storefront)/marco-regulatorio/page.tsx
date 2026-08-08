@@ -32,9 +32,12 @@ export default function MarcoRegulatorioPage() {
 
       <h2>Directora Técnica</h2>
       <p>
-        Química Farmacéutica responsable: <strong>[PENDIENTE — nombre y
-        registro]</strong>. Toda venta realizada a través de este sitio es
-        visada por el profesional químico farmacéutico del establecimiento.
+        Química Farmacéutica responsable: <strong>Valeria Andrea Valenzuela
+        Rebolledo</strong> (N° de registro: <strong>[PENDIENTE]</strong>). Toda
+        venta que requiere receta médica (simple, retenida o cheque) es
+        validada por la Química Farmacéutica del establecimiento antes de su
+        despacho. Los productos de venta directa no requieren esta validación
+        por unidad de venta.
       </p>
     </article>
   );

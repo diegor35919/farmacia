@@ -320,13 +320,20 @@ export default function CheckoutPage() {
               </li>
             ))}
           </ul>
-          <p className="flex justify-between text-sm">
+          <p className="flex justify-between text-sm text-muted-foreground">
+            <span>Subtotal</span>
+            <span>{formatearPrecio(subtotal)}</span>
+          </p>
+          <p className="flex justify-between text-sm text-muted-foreground">
             <span>Despacho (Región Metropolitana)</span>
             <span>{formatearPrecio(COSTO_DESPACHO_SANTIAGO)}</span>
           </p>
           <p className="flex justify-between text-lg font-bold">
             <span>Total</span>
             <span>{formatearPrecio(subtotal + COSTO_DESPACHO_SANTIAGO)}</span>
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Entrega estimada: 24 a 48 horas hábiles.
           </p>
         </section>
 

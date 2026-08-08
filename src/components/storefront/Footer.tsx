@@ -12,10 +12,17 @@ export function Footer() {
         <div>
           <p className="font-semibold">Farmacias AhorraBien</p>
           <p className="mt-2 text-muted-foreground">
-            Dirección: [PENDIENTE — dirección del local]
+            Dirección: Ureta Cox 415, San Joaquín
           </p>
           <p className="text-muted-foreground">
-            Directora Técnica (Químico Farmacéutico): [PENDIENTE — nombre]
+            Directora Técnica (Químico Farmacéutico): Valeria Andrea Valenzuela
+            Rebolledo
+          </p>
+          <p className="text-muted-foreground">
+            Contacto:{" "}
+            <a href="mailto:f.ahorrabien@gmail.com" className="hover:underline">
+              f.ahorrabien@gmail.com
+            </a>
           </p>
         </div>
         <div>
