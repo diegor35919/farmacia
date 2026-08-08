@@ -2,6 +2,7 @@
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { enviarConfirmacionPedido } from "./emails";
+import { COSTO_DESPACHO_RM } from "@/config/despacho";
 
 // Traducciones de los status_detail más comunes de Mercado Pago (ver
 // https://www.mercadopago.cl/developers/es/docs/checkout-api/response-handling/collection-results).
@@ -145,7 +146,7 @@ export async function crearPedido(
       (s, i) => s + porSku.get(i.sku)!.precio_venta * i.cantidad,
       0,
     );
-    const costoDespacho = 0; // TODO: definir zonas/tarifas de despacho con la farmacia
+    const costoDespacho = COSTO_DESPACHO_RM;
 
     const { data: pedido, error: errPedido } = await supabase
       .from("pedidos")

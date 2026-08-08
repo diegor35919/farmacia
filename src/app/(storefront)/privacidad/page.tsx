@@ -36,7 +36,7 @@ export default function PrivacidadPage() {
       <p>
         Puedes solicitar acceso, rectificación, supresión, oposición y
         portabilidad de tus datos escribiendo a{" "}
-        <strong>[PENDIENTE — email de contacto]</strong>.
+        <strong>f.ahorrabien@gmail.com</strong>.
       </p>
     </article>
   );

@@ -9,6 +9,11 @@ import {
   subirReceta,
 } from "@/services/pedidos/actions";
 import { formatearPrecio } from "@/lib/formato";
+import {
+  COSTO_DESPACHO_RM,
+  COBERTURA_DESPACHO_TEXTO,
+  PLAZO_DESPACHO_TEXTO,
+} from "@/config/despacho";
 import { guardarCookie, leerCookie } from "@/lib/cookies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -302,12 +307,20 @@ export default function CheckoutPage() {
               </li>
             ))}
           </ul>
-          <p className="flex justify-between text-lg font-bold">
-            <span>Total</span>
+          <p className="flex justify-between text-sm text-muted-foreground">
+            <span>Subtotal</span>
             <span>{formatearPrecio(subtotal)}</span>
           </p>
+          <p className="flex justify-between text-sm text-muted-foreground">
+            <span>Despacho ({COBERTURA_DESPACHO_TEXTO})</span>
+            <span>{formatearPrecio(COSTO_DESPACHO_RM)}</span>
+          </p>
+          <p className="flex justify-between text-lg font-bold">
+            <span>Total</span>
+            <span>{formatearPrecio(subtotal + COSTO_DESPACHO_RM)}</span>
+          </p>
           <p className="text-xs text-muted-foreground">
-            El costo de despacho se confirmará según tu comuna.
+            Entrega estimada: {PLAZO_DESPACHO_TEXTO}.
           </p>
         </section>
 
